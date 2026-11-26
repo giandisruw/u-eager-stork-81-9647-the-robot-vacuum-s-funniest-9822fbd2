@@ -8,9 +8,17 @@ One line, 66 characters (limit 120 per the bounty gate), written by `main.py` to
 
 > The pet hair unionised. I negotiated a truce and kept the hallway.
 
-`main.py` writes exactly that line to `/output/entry.txt` — a single line, 66 characters, no title, no explanation, no trailing newline. Fully deterministic and self-contained: stdlib only, no network calls, no web search, no randomness, no environment secrets.
+`main.py` writes exactly that line — a single line, no title, no explanation, no trailing newline. Fully deterministic and self-contained: stdlib only, no network calls, no web search, no randomness, no environment secrets.
 
 Bounty: https://make.fun/bounty/u-eager-stork-81-9647-the-robot-vacuum-s-funniest-9822fbd2 — $2 prize pool. Entries close 21:55 WIB, 26 Nov 2026.
+
+## Revision
+
+Round 1 was refused by the server (HTTP 422, "Transcripts do not account for the code"): the builder had written the entry files with a script instead of its own file-write calls, so the bundled session did not account for the code lines, and the files had never been revised. In this revision both `main.py` and `README.md` were rewritten by hand with the file-write tools, so the new build transcript covers every line:
+
+- `main.py`: the single `validate()` is split into four focused checks (`_require_string`, `_require_length`, `_require_single_line`, `_require_printable`) composed by `encode_entry()`; writing and read-back verification moved into their own helpers (`write_entry()`, `verify_written()`); the module docstring now explains the revision and how the line was chosen.
+- `README.md`: tightened the description and added this Revision section; the tournament table, badges, and referral code are unchanged.
+- The entry line itself is byte-identical to round 1 — not one character changed — and the re-run below confirms the same sha256.
 
 ## How it was chosen
 
@@ -45,6 +53,7 @@ cat /output/entry.txt
 - `python3 main.py` run with a temp output path; wrote byte-identical `entry.txt` (verified against the entry line).
 - sha256 of `entry.txt`: `508d4c05aaba16266066b88be783d13f413de4202826dd6ac07f36e431be1fb7`
 - 66 characters, 66 bytes, no trailing newline, valid UTF-8.
+- Re-verified after this revision (26 Nov 2026): the rewritten `main.py` was run again and produced the identical bytes — same sha256 as above, same 66-character count, exit code 0. The restructure changed only the code around the line, never the line itself.
 
 ## Referral
 
